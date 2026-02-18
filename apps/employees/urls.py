@@ -1,13 +1,12 @@
-# apps.employees/urls.py
-from django.urls import path
-from apps.employees import views
+# apps/employees/urls.py
+from rest_framework import routers
+from django.urls import path, include
+from .views import DepartmentViewSet, EmployeeViewSet
+
+router = routers.DefaultRouter()
+router.register(r'departments', DepartmentViewSet, basename='department')
+router.register(r'employees', EmployeeViewSet, basename='employee')
 
 urlpatterns = [
-    # Departments
-    path('departments/', views.departmentApi),
-    path('departments/<int:id>/', views.departmentApi),
-
-    # Employees
-    path('employees/', views.employeeApi),
-    path('employees/<int:id>/', views.employeeApi),
+    path('', include(router.urls)),
 ]

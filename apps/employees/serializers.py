@@ -7,7 +7,6 @@ class DepartmentSerializer(serializers.ModelSerializer):
         model = Department
         fields = ['DepartmentId', 'DepartmentName']
 
-
 class EmployeeSerializer(serializers.ModelSerializer):
     DepartmentName = serializers.ReadOnlyField(source='Department.DepartmentName')
 

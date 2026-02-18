@@ -8,6 +8,9 @@ class Department(models.Model):
     def __str__(self):
         return self.DepartmentName
 
+    class Meta:
+        ordering = ['DepartmentName']
+
 
 class Employee(models.Model):
     EmployeeId = models.AutoField(primary_key=True)
@@ -22,3 +25,6 @@ class Employee(models.Model):
 
     def __str__(self):
         return self.EmployeeName
+
+    class Meta:
+        ordering = ['EmployeeName']
